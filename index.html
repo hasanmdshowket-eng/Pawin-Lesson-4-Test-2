@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architect of Time · Exam Paper · English 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f1efe7;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 30px 20px;
+            color: #1e2a3a;
+        }
+        .exam-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            border-radius: 24px;
+            padding: 40px 50px;
+            position: relative;
+        }
+        /* HEADER */
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px double #b8a98c;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .exam-header .title-group h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+        .exam-header .title-group h1 span {
+            color: #a67c52;
+        }
+        .exam-header .title-group .sub {
+            font-size: 16px;
+            color: #5d6d7e;
+            font-style: italic;
+            border-left: 4px solid #a67c52;
+            padding-left: 14px;
+            margin-top: 4px;
+        }
+        .exam-meta {
+            text-align: right;
+            background: #f8f6f0;
+            padding: 12px 22px;
+            border-radius: 40px;
+            border: 1px solid #ddd6c8;
+        }
+        .exam-meta .timer-box {
+            font-size: 28px;
+            font-weight: 700;
+            color: #a67c52;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 2px;
+            background: #1e2a3a;
+            padding: 2px 18px;
+            border-radius: 40px;
+            color: #f1efe7;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .exam-meta .meta-labels {
+            font-size: 14px;
+            color: #4a5a6e;
+            line-height: 1.6;
+        }
+        .exam-meta .meta-labels strong {
+            color: #1e2a3a;
+        }
+
+        /* BADGE ROW */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            background: #f4f1ea;
+            padding: 12px 24px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            font-size: 14px;
+            border: 1px solid #e0d8cc;
+            align-items: center;
+        }
+        .badge-row .badge {
+            background: #ffffff;
+            padding: 4px 16px;
+            border-radius: 40px;
+            border: 1px solid #c9bfae;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+        }
+        .badge-row .badge.highlight {
+            background: #a67c52;
+            color: #fff;
+            border-color: #a67c52;
+        }
+
+        /* TIMER BAR */
+        .timer-bar-wrap {
+            background: #eae5da;
+            height: 6px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+        .timer-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: #a67c52;
+            border-radius: 12px;
+            transition: width 0.5s ease;
+        }
+
+        /* SECTION HEADERS */
+        .section-block {
+            margin-bottom: 42px;
+            border-bottom: 1px solid #e8e1d6;
+            padding-bottom: 28px;
+        }
+        .section-block:last-of-type {
+            border-bottom: none;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e2a3a;
+            letter-spacing: 0.5px;
+        }
+        .section-title .section-badge {
+            background: #2c3e50;
+            color: #f1efe7;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .section-title .q-count {
+            font-size: 15px;
+            color: #6b7a8a;
+            font-style: italic;
+            margin-left: auto;
+        }
+        .section-desc {
+            font-size: 15px;
+            color: #3d4d5e;
+            background: #f8f6f0;
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border-left: 4px solid #a67c52;
+            line-height: 1.5;
+        }
+
+        /* QUESTION CARDS */
+        .question-card {
+            background: #fcfbf9;
+            border-radius: 14px;
+            padding: 18px 24px 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid #e8e1d6;
+            transition: background 0.2s;
+        }
+        .question-card:hover {
+            background: #f9f7f2;
+        }
+        .q-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .q-num {
+            font-weight: 700;
+            color: #a67c52;
+            font-size: 16px;
+            min-width: 48px;
+        }
+        .q-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+        .q-tags .tag {
+            background: #eae5da;
+            padding: 1px 12px;
+            border-radius: 20px;
+            color: #3d4d5e;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .q-tags .tag.bloom {
+            background: #d4c9b8;
+            color: #2c3e50;
+        }
+        .q-tags .tag.ksa {
+            background: #c9d4d4;
+            color: #1e3a3a;
+        }
+        .q-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            padding-left: 4px;
+            color: #1e2a3a;
+        }
+        .q-text .highlight-text {
+            background: #f0ebe0;
+            padding: 0 6px;
+            font-style: italic;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            padding-left: 8px;
+        }
+        @media (max-width: 700px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        .options label {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 15px;
+            padding: 6px 12px;
+            border-radius: 40px;
+            background: #f8f6f0;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        .options label:hover {
+            background: #efeade;
+            border-color: #c9bfae;
+        }
+        .options input[type="radio"] {
+            accent-color: #a67c52;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        .options label.selected {
+            background: #e0d5c4;
+            border-color: #a67c52;
+        }
+
+        /* ANSWER KEY (hidden by default) */
+        .answer-key-toggle {
+            margin: 20px 0 10px;
+            text-align: center;
+        }
+        .answer-key-toggle button {
+            background: #2c3e50;
+            border: none;
+            color: #f1efe7;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .answer-key-toggle button:hover {
+            background: #1e2a3a;
+        }
+        .answer-key-box {
+            background: #f4f1ea;
+            border-radius: 16px;
+            padding: 20px 28px;
+            margin-top: 16px;
+            display: none;
+            border: 1px solid #d6cdbc;
+            font-size: 14px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .answer-key-box.open {
+            display: block;
+        }
+        .answer-key-box table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .answer-key-box table th {
+            text-align: left;
+            background: #e0d5c4;
+            padding: 6px 10px;
+            border: 1px solid #c9bfae;
+        }
+        .answer-key-box table td {
+            padding: 5px 10px;
+            border: 1px solid #d6cdbc;
+        }
+        .answer-key-box table tr:nth-child(even) {
+            background: #faf8f4;
+        }
+
+        /* GRADING REPORT */
+        .grading-report-area {
+            margin-top: 40px;
+            border-top: 3px double #b8a98c;
+            padding-top: 28px;
+        }
+        .grading-report-area h3 {
+            font-size: 22px;
+            color: #1e2a3a;
+            margin-bottom: 8px;
+        }
+        .grading-report-area .sub-grading {
+            color: #5d6d7e;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 700px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .report-card {
+            background: #f8f6f0;
+            border-radius: 16px;
+            padding: 18px 22px;
+            border: 1px solid #e0d8cc;
+        }
+        .report-card h4 {
+            font-size: 17px;
+            color: #2c3e50;
+            border-bottom: 1px solid #d6cdbc;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .report-card .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e8e1d6;
+        }
+        .report-card .stat-row:last-child {
+            border-bottom: none;
+        }
+        .download-btn {
+            background: #a67c52;
+            border: none;
+            color: #fff;
+            padding: 12px 34px;
+            border-radius: 60px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+        .download-btn:hover {
+            background: #8b6542;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .btn-group .reset-btn {
+            background: #6b7a8a;
+            border: none;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-group .reset-btn:hover {
+            background: #4a5a6e;
+        }
+
+        /* FIGURES / SMART ART */
+        .smart-fig {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #f4f1ea;
+            padding: 16px 22px;
+            border-radius: 16px;
+            margin: 16px 0 20px;
+            border: 1px solid #e0d8cc;
+        }
+        .smart-fig .fig-icon {
+            font-size: 38px;
+            line-height: 1;
+        }
+        .smart-fig .fig-text {
+            font-size: 15px;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        .smart-fig .fig-text strong {
+            color: #a67c52;
+        }
+
+        .timeline-vis {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: #fcfbf9;
+            padding: 10px 16px;
+            border-radius: 40px;
+            border: 1px solid #ddd6c8;
+            margin: 10px 0 16px;
+            font-size: 14px;
+        }
+        .timeline-vis .tl-item {
+            background: #eae5da;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .timeline-vis .tl-arrow {
+            color: #a67c52;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .timeline-vis .tl-highlight {
+            background: #a67c52;
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .exam-footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #6b7a8a;
+            text-align: center;
+            border-top: 1px solid #e0d8cc;
+            padding-top: 18px;
+            font-style: italic;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .exam-wrapper {
+                padding: 20px 16px;
+            }
+            .exam-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .exam-meta {
+                text-align: left;
+                width: 100%;
+            }
+            .exam-meta .timer-box {
+                font-size: 24px;
+            }
+            .section-title h2 {
+                font-size: 20px;
+            }
+            .question-card {
+                padding: 14px 16px;
+            }
+            .options label {
+                font-size: 14px;
+                padding: 5px 10px;
+            }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body {
+                background: #fff;
+                padding: 10px;
+            }
+            .exam-wrapper {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .timer-box,
+            .timer-bar-wrap,
+            .answer-key-toggle,
+            .btn-group,
+            .download-btn {
+                display: none !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                border-color: #ccc;
+            }
+            .badge-row {
+                background: #f4f1ea;
+                border: 1px solid #ccc;
+            }
+            .report-grid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="exam-wrapper" id="examWrapper">
+
+        <!-- HEADER -->
+        <header class="exam-header">
+            <div class="title-group">
+                <h1>⏳ THE <span>ARCHITECT</span> OF TIME</h1>
+                <div class="sub">Mastering Narrative Tenses · Past Habits · Cambridge Exam Strategies</div>
+                <div style="font-size:14px; color:#4a5a6e; margin-top:6px;">English 3 · E22101 · CEFR B2–C1 · Grade 8 Bilingual</div>
+            </div>
+            <div class="exam-meta">
+                <div class="timer-box" id="timerDisplay">40:00</div>
+                <div class="meta-labels">
+                    <strong>40 min</strong> · 45 MCQs · <strong>PET–FCE</strong> blend
+                </div>
+            </div>
+        </header>
+
+        <!-- BADGE ROW -->
+        <div class="badge-row">
+            <span class="badge highlight">📘 K‑S‑A</span>
+            <span class="badge">🧠 Bloom's</span>
+            <span class="badge">🔍 4Cs</span>
+            <span class="badge">⚡ 5E + PBL</span>
+            <span class="badge">🎯 B2–C1 Stretch</span>
+            <span style="margin-left:auto; font-size:13px; color:#5d6d7e;">Cambridge PET structure · FCE depth</span>
+        </div>
+
+        <!-- TIMER BAR -->
+        <div class="timer-bar-wrap">
+            <div class="timer-bar-fill" id="timerBarFill" style="width:100%;"></div>
+        </div>
+
+        <!-- ===================== SECTION 1 ===================== -->
+        <section class="section-block" id="sec1">
+            <div class="section-title">
+                <h2>📐 Section 1 · Grammar Clinic</h2>
+                <span class="section-badge">Past Perfect · would · used to</span>
+                <span class="q-count">15 questions</span>
+            </div>
+            <div class="section-desc">
+                <strong>Bloom's:</strong> Remember – Understand – Apply &nbsp;|&nbsp; <strong>K‑S‑A:</strong> Knowledge · Skill &nbsp;|&nbsp; <strong>4Cs:</strong> Critical Thinking
+            </div>
+
+            <!-- SMART ART: Timeline -->
+            <div class="smart-fig">
+                <span class="fig-icon">⏳</span>
+                <div class="fig-text">
+                    <strong>Past Perfect</strong> = the <em>earlier</em> action &nbsp;·&nbsp; <strong>would</strong> = repeated past habit &nbsp;·&nbsp; <strong>used to</strong> = past states &amp; actions
+                </div>
+            </div>
+            <div class="timeline-vis">
+                <span class="tl-item">PAST</span>
+                <span class="tl-arrow">←</span>
+                <span class="tl-highlight">had + V₃</span>
+                <span class="tl-arrow">←</span>
+                <span class="tl-item">Past Simple</span>
+                <span class="tl-arrow">→</span>
+                <span class="tl-item">NOW</span>
+                <span style="margin-left:8px; font-size:13px; color:#5d6d7e;">(earlier event first)</span>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-card" data-q="1">
+                <div class="q-head">
+                    <span class="q-num">Q1</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Remember</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    Which structure correctly forms the <strong>Past Perfect</strong> tense?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A) have + past participle</label>
+                    <label><input type="radio" name="q1" value="B"> B) had + past participle</label>
+                    <label><input type="radio" name="q1" value="C"> C) was + present participle</label>
+                    <label><input type="radio" name="q1" value="D"> D) had + base verb</label>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card" data-q="2">
+                <div class="q-head">
+                    <span class="q-num">Q2</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Understand</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    By the time the guests arrived, the host ______ all the food.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A) prepared</label>
+                    <label><input type="radio" name="q2" value="B"> B) had prepared</label>
+                    <label><input type="radio" name="q2" value="C"> C) was preparing</label>
+                    <label><input type="radio" name="q2" value="D"> D) would prepare</label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card" data-q="3">
+                <div class="q-head">
+                    <span class="q-num">Q3</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    When I was younger, my grandmother ______ always tell me stories before bed.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A) used to</label>
+                    <label><input type="radio" name="q3" value="B"> B) would</label>
+                    <label><input type="radio" name="q3" value="C"> C) was</label>
+                    <label><input type="radio" name="q3" value="D"> D) had</label>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card" data-q="4">
+                <div class="q-head">
+                    <span class="q-num">Q4</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Remember</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    Which adverb of frequency fits naturally <em>between</em> <strong>would</strong> and the base verb?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A) We would always gather</label>
+                    <label><input type="radio" name="q4" value="B"> B) We always would gather</label>
+                    <label><input type="radio" name="q4" value="C"> C) We would gather always</label>
+                    <label><input type="radio" name="q4" value="D"> D) Always we would gather</label>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card" data-q="5">
+                <div class="q-head">
+                    <span class="q-num">Q5</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Analyse</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Which sentence uses <strong>Past Perfect</strong> to show the <em>earlier</em> action?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A) She left after he had arrived.</label>
+                    <label><input type="radio" name="q5" value="B"> B) She had left after he arrived.</label>
+                    <label><input type="radio" name="q5" value="C"> C) She left after he arrived.</label>
+                    <label><input type="radio" name="q5" value="D"> D) She had left after he had arrived.</label>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-card" data-q="6">
+                <div class="q-head">
+                    <span class="q-num">Q6</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Understand</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    <strong>used to</strong> can describe past <em>states</em>. Which example shows a <strong>state</strong>?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A"> A) I used to walk to school.</label>
+                    <label><input type="radio" name="q6" value="B"> B) I used to be shy.</label>
+                    <label><input type="radio" name="q6" value="C"> C) I used to play the piano.</label>
+                    <label><input type="radio" name="q6" value="D"> D) I used to visit my aunt.</label>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-card" data-q="7">
+                <div class="q-head">
+                    <span class="q-num">Q7</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “After she ______ her homework, she went out to play.” Choose the correct form.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A"> A) had finished</label>
+                    <label><input type="radio" name="q7" value="B"> B) has finished</label>
+                    <label><input type="radio" name="q7" value="C"> C) was finishing</label>
+                    <label><input type="radio" name="q7" value="D"> D) would finish</label>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-card" data-q="8">
+                <div class="q-head">
+                    <span class="q-num">Q8</span>
+                    <span class="q-tags"><span class="tag">Critical Thinking</span><span class="tag bloom">Evaluate</span><span class="tag ksa">A</span></span>
+                </div>
+                <div class="q-text">
+                    A student writes: “After she <em>had ate</em>, she left.” What is the error?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A"> A) The wrong auxiliary verb</label>
+                    <label><input type="radio" name="q8" value="B"> B) Past participle should be <em>eaten</em></label>
+                    <label><input type="radio" name="q8" value="C"> C) Missing adverb of frequency</label>
+                    <label><input type="radio" name="q8" value="D"> D) Wrong tense order</label>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card" data-q="9">
+                <div class="q-head">
+                    <span class="q-num">Q9</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Analyse</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Which sentence correctly contrasts <strong>Past Simple</strong> and <strong>Past Perfect</strong>?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A"> A) When George arrived, the train had left.</label>
+                    <label><input type="radio" name="q9" value="B"> B) When George had arrived, the train left.</label>
+                    <label><input type="radio" name="q9" value="C"> C) George arrived, then the train had left.</label>
+                    <label><input type="radio" name="q9" value="D"> D) George had arrived, then the train left.</label>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-card" data-q="10">
+                <div class="q-head">
+                    <span class="q-num">Q10</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Remember</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    The Past Perfect is formed with <strong>had</strong> + ______.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> A) base verb</label>
+                    <label><input type="radio" name="q10" value="B"> B) past participle</label>
+                    <label><input type="radio" name="q10" value="C"> C) present participle</label>
+                    <label><input type="radio" name="q10" value="D"> D) infinitive</label>
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-card" data-q="11">
+                <div class="q-head">
+                    <span class="q-num">Q11</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “Every summer, we ______ spend our holidays by the sea.” (past habit)
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="A"> A) used to</label>
+                    <label><input type="radio" name="q11" value="B"> B) would</label>
+                    <label><input type="radio" name="q11" value="C"> C) had</label>
+                    <label><input type="radio" name="q11" value="D"> D) were</label>
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-card" data-q="12">
+                <div class="q-head">
+                    <span class="q-num">Q12</span>
+                    <span class="q-tags"><span class="tag">Critical Thinking</span><span class="tag bloom">Evaluate</span><span class="tag ksa">A</span></span>
+                </div>
+                <div class="q-text">
+                    Why is <strong>would</strong> <em>not</em> possible in this sentence? “I ______ be very tall as a child.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="A"> A) would describes actions only, not states</label>
+                    <label><input type="radio" name="q12" value="B"> B) would is for future, not past</label>
+                    <label><input type="radio" name="q12" value="C"> C) the sentence needs Past Perfect</label>
+                    <label><input type="radio" name="q12" value="D"> D) would needs an adverb of frequency</label>
+                </div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-card" data-q="13">
+                <div class="q-head">
+                    <span class="q-num">Q13</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Understand</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “By the time the museum opened, the artefacts ______ already been catalogued.” Fill the gap.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="A"> A) have</label>
+                    <label><input type="radio" name="q13" value="B"> B) had</label>
+                    <label><input type="radio" name="q13" value="C"> C) were</label>
+                    <label><input type="radio" name="q13" value="D"> D) would</label>
+                </div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-card" data-q="14">
+                <div class="q-head">
+                    <span class="q-num">Q14</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Remember</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    Which signal word <em>often</em> invites the Past Perfect?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="A"> A) now</label>
+                    <label><input type="radio" name="q14" value="B"> B) by the time</label>
+                    <label><input type="radio" name="q14" value="C"> C) tomorrow</label>
+                    <label><input type="radio" name="q14" value="D"> D) usually</label>
+                </div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-card" data-q="15">
+                <div class="q-head">
+                    <span class="q-num">Q15</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “She would <strong>often</strong> hum a tune.” Where does the adverb go?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="A"> A) before <em>would</em></label>
+                    <label><input type="radio" name="q15" value="B"> B) between <em>would</em> and the verb</label>
+                    <label><input type="radio" name="q15" value="C"> C) after the verb</label>
+                    <label><input type="radio" name="q15" value="D"> D) at the end of the sentence</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECTION 2 ===================== -->
+        <section class="section-block" id="sec2">
+            <div class="section-title">
+                <h2>📖 Section 2 · Reading — Open Cloze</h2>
+                <span class="section-badge">PET Part 6 · B2–C1 Stretch</span>
+                <span class="q-count">10 questions</span>
+            </div>
+            <div class="section-desc">
+                <strong>Bloom's:</strong> Apply – Analyse &nbsp;|&nbsp; <strong>K‑S‑A:</strong> Skill · Knowledge &nbsp;|&nbsp; <strong>4Cs:</strong> Critical Thinking · Communication
+            </div>
+
+            <!-- READING PASSAGE -->
+            <div style="background:#f4f1ea; padding:18px 22px; border-radius:16px; margin-bottom:18px; border-left:6px solid #a67c52;">
+                <p style="font-size:16px; line-height:1.7; color:#1e2a3a;">
+                    <strong>Read the text about a museum curator.</strong> For each gap, choose the best word.
+                </p>
+                <div style="font-size:16px; line-height:2; background:#fcfbf9; padding:16px 20px; border-radius:12px; margin-top:6px;">
+                    <em>By the time the museum opened, the artefacts <strong>(16)</strong> already been catalogued. As a child the curator <strong>(17)</strong> spend hours among them, and she had never <strong>(18)</strong> to leave. Her passion <strong>(19)</strong> only deepened with the years. She <strong>(20)</strong> always believed that museums are bridges between past and future. Every weekend she <strong>(21)</strong> give guided tours, and visitors <strong>(22)</strong> often remark on her energy. By the age of thirty, she <strong>(23)</strong> already curated three major exhibitions. She <strong>(24)</strong> to think of the artefacts as old friends. “I <strong>(25)</strong> never imagined such a life,” she once said.</em>
+                </div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question-card" data-q="16">
+                <div class="q-head">
+                    <span class="q-num">Q16</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(16)</strong>: “By the time the museum opened, the artefacts ______ already been catalogued.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="A"> A) have</label>
+                    <label><input type="radio" name="q16" value="B"> B) had</label>
+                    <label><input type="radio" name="q16" value="C"> C) were</label>
+                    <label><input type="radio" name="q16" value="D"> D) would</label>
+                </div>
+            </div>
+
+            <!-- Q17 -->
+            <div class="question-card" data-q="17">
+                <div class="q-head">
+                    <span class="q-num">Q17</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(17)</strong>: “As a child the curator ______ spend hours among them…”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q17" value="A"> A) used to</label>
+                    <label><input type="radio" name="q17" value="B"> B) would</label>
+                    <label><input type="radio" name="q17" value="C"> C) had</label>
+                    <label><input type="radio" name="q17" value="D"> D) was</label>
+                </div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question-card" data-q="18">
+                <div class="q-head">
+                    <span class="q-num">Q18</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(18)</strong>: “… and she had never ______ to leave.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q18" value="A"> A) wanted</label>
+                    <label><input type="radio" name="q18" value="B"> B) want</label>
+                    <label><input type="radio" name="q18" value="C"> C) wishing</label>
+                    <label><input type="radio" name="q18" value="D"> D) was wanting</label>
+                </div>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question-card" data-q="19">
+                <div class="q-head">
+                    <span class="q-num">Q19</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(19)</strong>: “Her passion ______ only deepened with the years.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q19" value="A"> A) has</label>
+                    <label><input type="radio" name="q19" value="B"> B) had</label>
+                    <label><input type="radio" name="q19" value="C"> C) was</label>
+                    <label><input type="radio" name="q19" value="D"> D) would</label>
+                </div>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question-card" data-q="20">
+                <div class="q-head">
+                    <span class="q-num">Q20</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(20)</strong>: “She ______ always believed that museums are bridges…”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q20" value="A"> A) has</label>
+                    <label><input type="radio" name="q20" value="B"> B) had</label>
+                    <label><input type="radio" name="q20" value="C"> C) was</label>
+                    <label><input type="radio" name="q20" value="D"> D) would</label>
+                </div>
+            </div>
+
+            <!-- Q21 -->
+            <div class="question-card" data-q="21">
+                <div class="q-head">
+                    <span class="q-num">Q21</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(21)</strong>: “Every weekend she ______ give guided tours…”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q21" value="A"> A) used to</label>
+                    <label><input type="radio" name="q21" value="B"> B) would</label>
+                    <label><input type="radio" name="q21" value="C"> C) had</label>
+                    <label><input type="radio" name="q21" value="D"> D) was</label>
+                </div>
+            </div>
+
+            <!-- Q22 -->
+            <div class="question-card" data-q="22">
+                <div class="q-head">
+                    <span class="q-num">Q22</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(22)</strong>: “… and visitors ______ often remark on her energy.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q22" value="A"> A) had</label>
+                    <label><input type="radio" name="q22" value="B"> B) were</label>
+                    <label><input type="radio" name="q22" value="C"> C) would</label>
+                    <label><input type="radio" name="q22" value="D"> D) used to</label>
+                </div>
+            </div>
+
+            <!-- Q23 -->
+            <div class="question-card" data-q="23">
+                <div class="q-head">
+                    <span class="q-num">Q23</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(23)</strong>: “By the age of thirty, she ______ already curated three major exhibitions.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q23" value="A"> A) has</label>
+                    <label><input type="radio" name="q23" value="B"> B) had</label>
+                    <label><input type="radio" name="q23" value="C"> C) was</label>
+                    <label><input type="radio" name="q23" value="D"> D) would</label>
+                </div>
+            </div>
+
+            <!-- Q24 -->
+            <div class="question-card" data-q="24">
+                <div class="q-head">
+                    <span class="q-num">Q24</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(24)</strong>: “She ______ to think of the artefacts as old friends.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q24" value="A"> A) used</label>
+                    <label><input type="radio" name="q24" value="B"> B) would</label>
+                    <label><input type="radio" name="q24" value="C"> C) had</label>
+                    <label><input type="radio" name="q24" value="D"> D) was</label>
+                </div>
+            </div>
+
+            <!-- Q25 -->
+            <div class="question-card" data-q="25">
+                <div class="q-head">
+                    <span class="q-num">Q25</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Gap <strong>(25)</strong>: “I ______ never imagined such a life,” she once said.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q25" value="A"> A) have</label>
+                    <label><input type="radio" name="q25" value="B"> B) had</label>
+                    <label><input type="radio" name="q25" value="C"> C) would</label>
+                    <label><input type="radio" name="q25" value="D"> D) was</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECTION 3 ===================== -->
+        <section class="section-block" id="sec3">
+            <div class="section-title">
+                <h2>🎧 Section 3 · Listening — Gap‑Fill</h2>
+                <span class="section-badge">PET Part 3 · Memoir</span>
+                <span class="q-count">8 questions</span>
+            </div>
+            <div class="section-desc">
+                <strong>Bloom's:</strong> Apply – Analyse &nbsp;|&nbsp; <strong>K‑S‑A:</strong> Skill · Attitude &nbsp;|&nbsp; <strong>4Cs:</strong> Critical Thinking · Communication
+            </div>
+
+            <div style="background:#f4f1ea; padding:14px 20px; border-radius:14px; margin-bottom:18px; border-left:6px solid #a67c52;">
+                <p style="font-size:15px; line-height:1.6; color:#1e2a3a;">
+                    <strong>Listen to the memoir excerpt</strong> (simulated). Complete the notes with <strong>ONE or TWO words</strong>.
+                </p>
+                <div style="background:#fcfbf9; padding:14px 18px; border-radius:12px; margin-top:6px; font-size:15px; line-height:1.8;">
+                    • The narrator had moved to the city by the age of <strong>(26)</strong> ______ .<br>
+                    • Every winter the family would <strong>(27)</strong> ______ .<br>
+                    • What she missed most was the <strong>(28)</strong> ______ .<br>
+                    • Her grandmother had <strong>(29)</strong> ______ her how to bake.<br>
+                    • They would <strong>(30)</strong> ______ gather around the fire.<br>
+                    • By the time she left, she had <strong>(31)</strong> ______ all the old letters.<br>
+                    • The house had <strong>(32)</strong> ______ the same for decades.<br>
+                    • She had never <strong>(33)</strong> ______ such peace anywhere else.
+                </div>
+            </div>
+
+            <!-- Q26 -->
+            <div class="question-card" data-q="26">
+                <div class="q-head">
+                    <span class="q-num">Q26</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “The narrator had moved to the city by the age of ______.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q26" value="A"> A) twelve</label>
+                    <label><input type="radio" name="q26" value="B"> B) twenty</label>
+                    <label><input type="radio" name="q26" value="C"> C) eight</label>
+                    <label><input type="radio" name="q26" value="D"> D) fifteen</label>
+                </div>
+            </div>
+
+            <!-- Q27 -->
+            <div class="question-card" data-q="27">
+                <div class="q-head">
+                    <span class="q-num">Q27</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “Every winter the family would ______.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q27" value="A"> A) travel south</label>
+                    <label><input type="radio" name="q27" value="B"> B) gather together</label>
+                    <label><input type="radio" name="q27" value="C"> C) visit the coast</label>
+                    <label><input type="radio" name="q27" value="D"> D) stay indoors</label>
+                </div>
+            </div>
+
+            <!-- Q28 -->
+            <div class="question-card" data-q="28">
+                <div class="q-head">
+                    <span class="q-num">Q28</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “What she missed most was the ______.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q28" value="A"> A) city lights</label>
+                    <label><input type="radio" name="q28" value="B"> B) silence of the countryside</label>
+                    <label><input type="radio" name="q28" value="C"> C) sound of the river</label>
+                    <label><input type="radio" name="q28" value="D"> D) warmth of the fire</label>
+                </div>
+            </div>
+
+            <!-- Q29 -->
+            <div class="question-card" data-q="29">
+                <div class="q-head">
+                    <span class="q-num">Q29</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “Her grandmother had ______ her how to bake.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q29" value="A"> A) taught</label>
+                    <label><input type="radio" name="q29" value="B"> B) shown</label>
+                    <label><input type="radio" name="q29" value="C"> C) told</label>
+                    <label><input type="radio" name="q29" value="D"> D) asked</label>
+                </div>
+            </div>
+
+            <!-- Q30 -->
+            <div class="question-card" data-q="30">
+                <div class="q-head">
+                    <span class="q-num">Q30</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “They would ______ gather around the fire.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q30" value="A"> A) always</label>
+                    <label><input type="radio" name="q30" value="B"> B) sometimes</label>
+                    <label><input type="radio" name="q30" value="C"> C) rarely</label>
+                    <label><input type="radio" name="q30" value="D"> D) never</label>
+                </div>
+            </div>
+
+            <!-- Q31 -->
+            <div class="question-card" data-q="31">
+                <div class="q-head">
+                    <span class="q-num">Q31</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “By the time she left, she had ______ all the old letters.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q31" value="A"> A) read</label>
+                    <label><input type="radio" name="q31" value="B"> B) hidden</label>
+                    <label><input type="radio" name="q31" value="C"> C) burned</label>
+                    <label><input type="radio" name="q31" value="D"> D) found</label>
+                </div>
+            </div>
+
+            <!-- Q32 -->
+            <div class="question-card" data-q="32">
+                <div class="q-head">
+                    <span class="q-num">Q32</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “The house had ______ the same for decades.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q32" value="A"> A) stayed</label>
+                    <label><input type="radio" name="q32" value="B"> B) remained</label>
+                    <label><input type="radio" name="q32" value="C"> C) been</label>
+                    <label><input type="radio" name="q32" value="D"> D) looked</label>
+                </div>
+            </div>
+
+            <!-- Q33 -->
+            <div class="question-card" data-q="33">
+                <div class="q-head">
+                    <span class="q-num">Q33</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “She had never ______ such peace anywhere else.”
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q33" value="A"> A) felt</label>
+                    <label><input type="radio" name="q33" value="B"> B) known</label>
+                    <label><input type="radio" name="q33" value="C"> C) experienced</label>
+                    <label><input type="radio" name="q33" value="D"> D) found</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECTION 4 ===================== -->
+        <section class="section-block" id="sec4">
+            <div class="section-title">
+                <h2>✍️ Section 4 · Writing — Narrative Arc</h2>
+                <span class="section-badge">PET Part 3 · Story Continuation</span>
+                <span class="q-count">7 questions</span>
+            </div>
+            <div class="section-desc">
+                <strong>Bloom's:</strong> Analyse – Evaluate – Create &nbsp;|&nbsp; <strong>K‑S‑A:</strong> Skill · Attitude &nbsp;|&nbsp; <strong>4Cs:</strong> Creativity · Critical Thinking
+            </div>
+
+            <div style="background:#f4f1ea; padding:14px 20px; border-radius:14px; margin-bottom:18px; border-left:6px solid #a67c52;">
+                <p style="font-size:15px; line-height:1.6; color:#1e2a3a;">
+                    <strong>Continue the story:</strong> <em>“It was only later that I realised what had really happened that summer…”</em>
+                </p>
+            </div>
+
+            <!-- Q34 -->
+            <div class="question-card" data-q="34">
+                <div class="q-head">
+                    <span class="q-num">Q34</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Understand</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    What is the <strong>purpose</strong> of using Past Perfect in the story opening?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q34" value="A"> A) To describe a future event</label>
+                    <label><input type="radio" name="q34" value="B"> B) To show an action that happened <em>before</em> the main past event</label>
+                    <label><input type="radio" name="q34" value="C"> C) To describe a repeated habit</label>
+                    <label><input type="radio" name="q34" value="D"> D) To express a permanent state</label>
+                </div>
+            </div>
+
+            <!-- Q35 -->
+            <div class="question-card" data-q="35">
+                <div class="q-head">
+                    <span class="q-num">Q35</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Which sentence <strong>best continues</strong> the story using a past habit?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q35" value="A"> A) My grandmother had hidden the old letters for years.</label>
+                    <label><input type="radio" name="q35" value="B"> B) Every evening we would sit on the porch.</label>
+                    <label><input type="radio" name="q35" value="C"> C) By the time I found the box, she had already left.</label>
+                    <label><input type="radio" name="q35" value="D"> D) The silence was overwhelming.</label>
+                </div>
+            </div>
+
+            <!-- Q36 -->
+            <div class="question-card" data-q="36">
+                <div class="q-head">
+                    <span class="q-num">Q36</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Analyse</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “Looking back, I realised that I ______ the clues all along.” Which tense fits best?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q36" value="A"> A) had missed</label>
+                    <label><input type="radio" name="q36" value="B"> B) would miss</label>
+                    <label><input type="radio" name="q36" value="C"> C) was missing</label>
+                    <label><input type="radio" name="q36" value="D"> D) used to miss</label>
+                </div>
+            </div>
+
+            <!-- Q37 -->
+            <div class="question-card" data-q="37">
+                <div class="q-head">
+                    <span class="q-num">Q37</span>
+                    <span class="q-tags"><span class="tag">Critical Thinking</span><span class="tag bloom">Evaluate</span><span class="tag ksa">A</span></span>
+                </div>
+                <div class="q-text">
+                    A student writes: “Every summer we <strong>would went</strong> to the beach.” What is the error?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q37" value="A"> A) Missing adverb of frequency</label>
+                    <label><input type="radio" name="q37" value="B"> B) <em>would</em> must be followed by the <strong>base verb</strong>, not past</label>
+                    <label><input type="radio" name="q37" value="C"> C) Should be <em>used to</em> instead</label>
+                    <label><input type="radio" name="q37" value="D"> D) Wrong tense order</label>
+                </div>
+            </div>
+
+            <!-- Q38 -->
+            <div class="question-card" data-q="38">
+                <div class="q-head">
+                    <span class="q-num">Q38</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Create</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Which sentence <strong>builds suspense</strong> using Past Perfect in the story arc?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q38" value="A"> A) The sun was shining brightly.</label>
+                    <label><input type="radio" name="q38" value="B"> B) No sooner had I opened the letter than I understood everything.</label>
+                    <label><input type="radio" name="q38" value="C"> C) We would often walk along the shore.</label>
+                    <label><input type="radio" name="q38" value="D"> D) It was a warm summer evening.</label>
+                </div>
+            </div>
+
+            <!-- Q39 -->
+            <div class="question-card" data-q="39">
+                <div class="q-head">
+                    <span class="q-num">Q39</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Understand</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    What makes a narrative arc <strong>effective</strong> in a short story?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q39" value="A"> A) A list of unrelated events</label>
+                    <label><input type="radio" name="q39" value="B"> B) A clear beginning, twist, and ending</label>
+                    <label><input type="radio" name="q39" value="C"> C) Only using Past Simple</label>
+                    <label><input type="radio" name="q39" value="D"> D) Avoiding any emotional language</label>
+                </div>
+            </div>
+
+            <!-- Q40 -->
+            <div class="question-card" data-q="40">
+                <div class="q-head">
+                    <span class="q-num">Q40</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “She would often hum a tune I never understood.” This sentence shows:
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q40" value="A"> A) A one-time event</label>
+                    <label><input type="radio" name="q40" value="B"> B) A repeated past habit</label>
+                    <label><input type="radio" name="q40" value="C"> C) A past state</label>
+                    <label><input type="radio" name="q40" value="D"> D) A future plan</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECTION 5 ===================== -->
+        <section class="section-block" id="sec5">
+            <div class="section-title">
+                <h2>🖼️ Section 5 · Speaking — Photo Description</h2>
+                <span class="section-badge">PET Part 3 · 1‑minute narrative</span>
+                <span class="q-count">5 questions</span>
+            </div>
+            <div class="section-desc">
+                <strong>Bloom's:</strong> Apply – Analyse – Evaluate &nbsp;|&nbsp; <strong>K‑S‑A:</strong> Skill · Attitude &nbsp;|&nbsp; <strong>4Cs:</strong> Communication · Critical Thinking
+            </div>
+
+            <div class="smart-fig" style="background:#f4f1ea; border-left:6px solid #a67c52;">
+                <span class="fig-icon">🖼️</span>
+                <div class="fig-text">
+                    <strong>B2–C1 Formula:</strong> Present scene → Deduction → Past narrative → Reflection
+                </div>
+            </div>
+
+            <!-- Q41 -->
+            <div class="question-card" data-q="41">
+                <div class="q-head">
+                    <span class="q-num">Q41</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    When describing a photo, which phrase best shows <strong>deduction</strong> about the past?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q41" value="A"> A) “In this picture, I can see…”</label>
+                    <label><input type="radio" name="q41" value="B"> B) “They must have been celebrating something.”</label>
+                    <label><input type="radio" name="q41" value="C"> C) “There are three people in the foreground.”</label>
+                    <label><input type="radio" name="q41" value="D"> D) “The photo is in black and white.”</label>
+                </div>
+            </div>
+
+            <!-- Q42 -->
+            <div class="question-card" data-q="42">
+                <div class="q-head">
+                    <span class="q-num">Q42</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Analyse</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    Which sentence <strong>adds a narrative layer</strong> to a photo description?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q42" value="A"> A) “The people are smiling.”</label>
+                    <label><input type="radio" name="q42" value="B"> B) “They look tired; perhaps they had been travelling all day.”</label>
+                    <label><input type="radio" name="q42" value="C"> C) “There is a tree on the left side.”</label>
+                    <label><input type="radio" name="q42" value="D"> D) “The sun is setting.”</label>
+                </div>
+            </div>
+
+            <!-- Q43 -->
+            <div class="question-card" data-q="43">
+                <div class="q-head">
+                    <span class="q-num">Q43</span>
+                    <span class="q-tags"><span class="tag">Knowledge</span><span class="tag bloom">Understand</span><span class="tag ksa">K</span></span>
+                </div>
+                <div class="q-text">
+                    Why is <strong>speculation</strong> important in a B2–C1 photo task?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q43" value="A"> A) It shows you can talk for 1 minute</label>
+                    <label><input type="radio" name="q43" value="B"> B) It demonstrates higher‑order thinking and imagination</label>
+                    <label><input type="radio" name="q43" value="C"> C) It is required for grammatical accuracy</label>
+                    <label><input type="radio" name="q43" value="D"> D) It replaces the need for description</label>
+                </div>
+            </div>
+
+            <!-- Q44 -->
+            <div class="question-card" data-q="44">
+                <div class="q-head">
+                    <span class="q-num">Q44</span>
+                    <span class="q-tags"><span class="tag">Skill</span><span class="tag bloom">Apply</span><span class="tag ksa">S</span></span>
+                </div>
+                <div class="q-text">
+                    “When I was younger, my family <strong>would</strong> gather just like this.” This sentence connects the photo to:
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q44" value="A"> A) A future plan</label>
+                    <label><input type="radio" name="q44" value="B"> B) A personal memory and past habit</label>
+                    <label><input type="radio" name="q44" value="C"> C) A scientific fact</label>
+                    <label><input type="radio" name="q44" value="D"> D) A present state</label>
+                </div>
+            </div>
+
+            <!-- Q45 -->
+            <div class="question-card" data-q="45">
+                <div class="q-head">
+                    <span class="q-num">Q45</span>
+                    <span class="q-tags"><span class="tag">Critical Thinking</span><span class="tag bloom">Evaluate</span><span class="tag ksa">A</span></span>
+                </div>
+                <div class="q-text">
+                    Which response <strong>best demonstrates</strong> the B2–C1 photo description formula?
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q45" value="A"> A) “I see a photo. It is old. There are people.”</label>
+                    <label><input type="radio" name="q45" value="B"> B) “This looks like a family reunion. They must have gathered for a celebration. My family would often do the same.”</label>
+                    <label><input type="radio" name="q45" value="C"> C) “The photo has five people. They are standing.”</label>
+                    <label><input type="radio" name="q45" value="D"> D) “It is a black and white picture from the past.”</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ANSWER KEY & GRADING ===================== -->
+        <div class="answer-key-toggle">
+            <button id="toggleAnswerKey">🔑 Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-key-box" id="answerKeyBox">
+            <table>
+                <thead><tr><th>Q</th><th>Answer</th><th>Bloom</th><th>K‑S‑A</th><th>Skill</th></tr></thead>
+                <tbody id="answerKeyBody">
+                    <!-- filled by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GRADING REPORT -->
+        <div class="grading-report-area" id="gradingReport">
+            <h3>📊 Automated Grading Report</h3>
+            <div class="sub-grading">Strengths · Weaknesses · Areas for Improvement · Section‑wise breakdown</div>
+
+            <div class="report-grid" id="reportGrid">
+                <div class="report-card">
+                    <h4>📈 Section Scores</h4>
+                    <div id="sectionScores"></div>
+                </div>
+                <div class="report-card">
+                    <h4>🧠 Bloom's Distribution</h4>
+                    <div id="bloomScores"></div>
+                </div>
+                <div class="report-card">
+                    <h4>🎯 K‑S‑A Performance</h4>
+                    <div id="ksaScores"></div>
+                </div>
+                <div class="report-card">
+                    <h4>💡 21st Century Skills (4Cs)</h4>
+                    <div id="csScores"></div>
+                </div>
+            </div>
+
+            <div style="background:#f4f1ea; border-radius:16px; padding:16px 22px; margin:16px 0 12px; border-left:6px solid #a67c52;">
+                <p style="font-size:15px; color:#1e2a3a;"><strong>📌 Areas for Improvement:</strong> <span id="improvementAreas">Complete the exam to see personalised feedback.</span></p>
+            </div>
+
+            <div class="btn-group">
+                <button class="download-btn" id="downloadReport">⬇️ Download Report (Word)</button>
+                <button class="reset-btn" id="resetExam">🔄 Reset Exam</button>
+            </div>
+        </div>
+
+        <footer class="exam-footer">
+            English 3 · E22101 · Lesson 4: The Past · CEFR B2–C1 · PET–FCE Exam Format · © 2026
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA : 45 questions with correct answers, Bloom, KSA, 4Cs
+        // ============================================================
+        const answerData = [
+            // Section 1 (Q1–Q15)
+            { q: 1, ans: 'B', bloom: 'Remember', ksa: 'K', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 2, ans: 'B', bloom: 'Understand', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 3, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 4, ans: 'A', bloom: 'Remember', ksa: 'K', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 5, ans: 'B', bloom: 'Analyse', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 6, ans: 'B', bloom: 'Understand', ksa: 'K', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 7, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 8, ans: 'B', bloom: 'Evaluate', ksa: 'A', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 9, ans: 'A', bloom: 'Analyse', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 10, ans: 'B', bloom: 'Remember', ksa: 'K', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 11, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 12, ans: 'A', bloom: 'Evaluate', ksa: 'A', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 13, ans: 'B', bloom: 'Understand', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 14, ans: 'B', bloom: 'Remember', ksa: 'K', c4: 'Critical Thinking', section: 'Grammar' },
+            { q: 15, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Grammar' },
+            // Section 2 (Q16–Q25)
+            { q: 16, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 17, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 18, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 19, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 20, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 21, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 22, ans: 'C', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 23, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 24, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            { q: 25, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Critical Thinking', section: 'Reading' },
+            // Section 3 (Q26–Q33)
+            { q: 26, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 27, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 28, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 29, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 30, ans: 'A', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 31, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 32, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            { q: 33, ans: 'D', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Listening' },
+            // Section 4 (Q34–Q40)
+            { q: 34, ans: 'B', bloom: 'Understand', ksa: 'K', c4: 'Creativity', section: 'Writing' },
+            { q: 35, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Creativity', section: 'Writing' },
+            { q: 36, ans: 'A', bloom: 'Analyse', ksa: 'S', c4: 'Creativity', section: 'Writing' },
+            { q: 37, ans: 'B', bloom: 'Evaluate', ksa: 'A', c4: 'Critical Thinking', section: 'Writing' },
+            { q: 38, ans: 'B', bloom: 'Create', ksa: 'S', c4: 'Creativity', section: 'Writing' },
+            { q: 39, ans: 'B', bloom: 'Understand', ksa: 'K', c4: 'Creativity', section: 'Writing' },
+            { q: 40, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Creativity', section: 'Writing' },
+            // Section 5 (Q41–Q45)
+            { q: 41, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Speaking' },
+            { q: 42, ans: 'B', bloom: 'Analyse', ksa: 'S', c4: 'Communication', section: 'Speaking' },
+            { q: 43, ans: 'B', bloom: 'Understand', ksa: 'K', c4: 'Communication', section: 'Speaking' },
+            { q: 44, ans: 'B', bloom: 'Apply', ksa: 'S', c4: 'Communication', section: 'Speaking' },
+            { q: 45, ans: 'B', bloom: 'Evaluate', ksa: 'A', c4: 'Communication', section: 'Speaking' }
+        ];
+
+        // ============================================================
+        //  BUILD ANSWER KEY TABLE
+        // ============================================================
+        const tbody = document.getElementById('answerKeyBody');
+        answerData.forEach(d => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${d.q}</td><td><strong>${d.ans}</strong></td><td>${d.bloom}</td><td>${d.ksa}</td><td>${d.c4}</td>`;
+            tbody.appendChild(tr);
+        });
+
+        // ============================================================
+        //  TIMER
+        // ============================================================
+        let totalSeconds = 40 * 60;
+        let timerInterval = null;
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerBarFill = document.getElementById('timerBarFill');
+
+        function updateTimer() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const pct = (totalSeconds / (40 * 60)) * 100;
+            timerBarFill.style.width = pct + '%';
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.textContent = '00:00';
+                timerBarFill.style.width = '0%';
+                alert('⏰ Time is up! Please submit your exam.');
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                updateTimer();
+            }, 1000);
+        }
+
+        // start timer on first click / interaction
+        document.addEventListener('click', function firstClick() {
+            startTimer();
+            document.removeEventListener('click', firstClick);
+        }, { once: true });
+
+        // ============================================================
+        //  TOGGLE ANSWER KEY
+        // ============================================================
+        document.getElementById('toggleAnswerKey').addEventListener('click', function() {
+            const box = document.getElementById('answerKeyBox');
+            box.classList.toggle('open');
+        });
+
+        // ============================================================
+        //  GRADING ENGINE
+        // ============================================================
+        function getSelectedAnswers() {
+            const results = [];
+            for (let i = 1; i <= 45; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                let selected = null;
+                radios.forEach(r => { if (r.checked) selected = r.value; });
+                results.push({ q: i, selected: selected });
+            }
+            return results;
+        }
+
+        function gradeExam() {
+            const selected = getSelectedAnswers();
+            let correct = 0;
+            const details = [];
+            const sectionStats = { Grammar: { total: 15, correct: 0 },
+                Reading: { total: 10, correct: 0 },
+                Listening: { total: 8, correct: 0 },
+                Writing: { total: 7, correct: 0 },
+                Speaking: { total: 5, correct: 0 } };
+            const bloomStats = { Remember: { total: 0, correct: 0 },
+                Understand: { total: 0, correct: 0 },
+                Apply: { total: 0, correct: 0 },
+                Analyse: { total: 0, correct: 0 },
+                Evaluate: { total: 0, correct: 0 },
+                Create: { total: 0, correct: 0 } };
+            const ksaStats = { K: { total: 0, correct: 0 },
+                S: { total: 0, correct: 0 },
+                A: { total: 0, correct: 0 } };
+            const c4Stats = { 'Critical Thinking': { total: 0, correct: 0 },
+                'Communication': { total: 0, correct: 0 },
+                'Creativity': { total: 0, correct: 0 } };
+
+            selected.forEach((res, idx) => {
+                const data = answerData[idx];
+                const isCorrect = (res.selected === data.ans);
+                if (isCorrect) correct++;
+                // section
+                if (sectionStats[data.section]) {
+                    sectionStats[data.section].total++;
+                    if (isCorrect) sectionStats[data.section].correct++;
+                }
+                // bloom
+                if (bloomStats[data.bloom]) {
+                    bloomStats[data.bloom].total++;
+                    if (isCorrect) bloomStats[data.bloom].correct++;
+                }
+                // ksa
+                if (ksaStats[data.ksa]) {
+                    ksaStats[data.ksa].total++;
+                    if (isCorrect) ksaStats[data.ksa].correct++;
+                }
+                // 4Cs
+                if (c4Stats[data.c4]) {
+                    c4Stats[data.c4].total++;
+                    if (isCorrect) c4Stats[data.c4].correct++;
+                }
+                details.push({ ...data, selected: res.selected, isCorrect });
+            });
+
+            const totalQ = 45;
+            const pct = Math.round((correct / totalQ) * 100);
+
+            // Render section scores
+            const sectionDiv = document.getElementById('sectionScores');
+            let sHtml = '';
+            for (const [key, val] of Object.entries(sectionStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                sHtml +=
+                    `<div class="stat-row"><span>${key}</span><span>${val.correct}/${val.total} (${p}%)</span></div>`;
+            }
+            sHtml += `<div class="stat-row" style="font-weight:700;border-top:2px solid #b8a98c;margin-top:6px;padding-top:6px;">
+                        <span>📊 Overall</span><span>${correct}/${totalQ} (${pct}%)</span></div>`;
+            sectionDiv.innerHTML = sHtml;
+
+            // Bloom
+            const bloomDiv = document.getElementById('bloomScores');
+            let bHtml = '';
+            for (const [key, val] of Object.entries(bloomStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                bHtml += `<div class="stat-row"><span>${key}</span><span>${val.correct}/${val.total} (${p}%)</span></div>`;
+            }
+            bloomDiv.innerHTML = bHtml;
+
+            // KSA
+            const ksaDiv = document.getElementById('ksaScores');
+            let kHtml = '';
+            for (const [key, val] of Object.entries(ksaStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                kHtml += `<div class="stat-row"><span>${key}</span><span>${val.correct}/${val.total} (${p}%)</span></div>`;
+            }
+            ksaDiv.innerHTML = kHtml;
+
+            // 4Cs
+            const c4Div = document.getElementById('csScores');
+            let cHtml = '';
+            for (const [key, val] of Object.entries(c4Stats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                cHtml += `<div class="stat-row"><span>${key}</span><span>${val.correct}/${val.total} (${p}%)</span></div>`;
+            }
+            c4Div.innerHTML = cHtml;
+
+            // Improvement areas
+            const weak = [];
+            for (const [key, val] of Object.entries(sectionStats)) {
+                const p = val.total > 0 ? (val.correct / val.total) * 100 : 0;
+                if (p < 60) weak.push(`${key} (${Math.round(p)}%)`);
+            }
+            const improveDiv = document.getElementById('improvementAreas');
+            if (weak.length === 0) {
+                improveDiv.textContent = '🌟 Excellent work! All sections above 60%. Keep refining your narrative fluency.';
+            } else {
+                improveDiv.textContent = '🔍 Focus on: ' + weak.join(' · ');
+            }
+
+            return { correct, total: totalQ, pct, details, sectionStats, bloomStats, ksaStats, c4Stats };
+        }
+
+        // ============================================================
+        //  DOWNLOAD REPORT (Word Document)
+        // ============================================================
+        document.getElementById('downloadReport').addEventListener('click', function() {
+            const result = gradeExam();
+            const now = new Date().toLocaleString();
+
+            let doc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="UTF-8"><title>Grading Report · Architect of Time</title>
+        <style>body{font-family:'Times New Roman',serif;font-size:14px;padding:30px;}
+        h1{color:#a67c52;} table{border-collapse:collapse;width:100%;margin:12px 0;}
+        th,td{border:1px solid #999;padding:6px 10px;text-align:left;}
+        .section{background:#f4f1ea;padding:8px 14px;border-left:6px solid #a67c52;margin:10px 0;}
+        .stat-row{display:flex;justify-content:space-between;padding:2px 0;}
+</style></head><body>
+    <h1>📊 The Architect of Time · Grading Report</h1>
+    <p><strong>Date:</strong> ${now} &nbsp;|&nbsp; <strong>Total Score:</strong> ${result.correct}/${result.total} (${result.pct}%)</p>
+    <hr>
+    <h2>📈 Section Scores</h2>
+    <table>
+        <tr><th>Section</th><th>Correct / Total</th><th>Percentage</th></tr>`;
+
+            for (const [key, val] of Object.entries(result.sectionStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                doc += `<tr><td>${key}</td><td>${val.correct}/${val.total}</td><td>${p}%</td></tr>`;
+            }
+            doc += `</table>
+    <h2>🧠 Bloom's Taxonomy</h2><table><tr><th>Level</th><th>Correct / Total</th><th>%</th></tr>`;
+            for (const [key, val] of Object.entries(result.bloomStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                doc += `<tr><td>${key}</td><td>${val.correct}/${val.total}</td><td>${p}%</td></tr>`;
+            }
+            doc += `</table>
+    <h2>🎯 K‑S‑A</h2><table><tr><th>Dimension</th><th>Correct / Total</th><th>%</th></tr>`;
+            for (const [key, val] of Object.entries(result.ksaStats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                doc += `<tr><td>${key}</td><td>${val.correct}/${val.total}</td><td>${p}%</td></tr>`;
+            }
+            doc += `</table>
+    <h2>💡 21st Century Skills (4Cs)</h2><table><tr><th>Skill</th><th>Correct / Total</th><th>%</th></tr>`;
+            for (const [key, val] of Object.entries(result.c4Stats)) {
+                const p = val.total > 0 ? Math.round((val.correct / val.total) * 100) : 0;
+                doc += `<tr><td>${key}</td><td>${val.correct}/${val.total}</td><td>${p}%</td></tr>`;
+            }
+            doc += `</table>
+    <div class="section"><strong>📌 Areas for Improvement:</strong> ${document.getElementById('improvementAreas').textContent}</div>
+    <hr>
+    <p style="font-style:italic;">English 3 · E22101 · Lesson 4: The Past · CEFR B2–C1 · PET–FCE Format</p>
+</body></html>`;
+
+const blob = new Blob([doc], { type: 'application/msword' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = `Grading_Report_Architect_of_Time_${new Date().toISOString().slice(0,10)}.doc`;
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+});
+
+// ============================================================
+//  RESET EXAM
+// ============================================================
+document.getElementById('resetExam').addEventListener('click', function() {
+    if (!confirm('Reset all answers and timer?')) return;
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    totalSeconds = 40 * 60;
+    updateTimer();
+    clearInterval(timerInterval);
+    timerInterval = null;
+    // restart timer on next click
+    document.addEventListener('click', function firstClick() {
+        startTimer();
+        document.removeEventListener('click', firstClick);
+    }, { once: true });
+    // reset grading display
+    document.getElementById('sectionScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('bloomScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('ksaScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('csScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('improvementAreas').textContent = 'Complete the exam to see personalised feedback.';
+});
+
+// ============================================================
+//  AUTO-GRADE ON ANY RADIO CHANGE (live update)
+// ============================================================
+document.querySelectorAll('input[type="radio"]').forEach(r => {
+    r.addEventListener('change', function() {
+        // delay to allow UI to settle
+        setTimeout(() => {
+            gradeExam();
+        }, 50);
+    });
+});
+
+// initial grade on load (shows placeholder)
+window.addEventListener('load', function() {
+    // populate with empty state
+    document.getElementById('sectionScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('bloomScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('ksaScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    document.getElementById('csScores').innerHTML = '<div class="stat-row"><span>Complete the exam</span><span>—</span></div>';
+    updateTimer();
+});
+</script>
+
+</body>
+</html>
